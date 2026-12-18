@@ -1,0 +1,25 @@
+name: Test unitaires
+on:
+  push:
+    branches:
+      0: **
+    pull-request: null
+  jobs :
+    pytest:
+      runs-on: ubuntu-latest
+      steps:
+        0:
+          name: Récupérer le code
+          uses: actions/checkout@v4
+        1:
+          name: Installer python
+          uses: actions/setup-python@v5
+          with:
+            python-version : 3.12
+            cache: pip
+        2:
+          name: Installer les dépendances
+          uses: pip install -r requirements.txt
+        3:
+          name: Lancer pytest
+          run: pytest -v
